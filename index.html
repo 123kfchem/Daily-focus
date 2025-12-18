@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Focus</title>
+
+  <!-- RESPONSIVE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1c1c1c">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Today’s Focus</h1>
+
+    <input type="text" id="focusInput" placeholder="What must I complete today?">
+
+    <h2>Key Tasks</h2>
+    <ul id="taskList"></ul>
+
+    <input type="text" id="taskInput" placeholder="Add a task">
+    <button onclick="addTask()">Add Task</button>
+
+    <h2>Focus Timer</h2>
+    <div id="timer">25:00</div>
+    <button onclick="startTimer()">Start Focus</button>
+
+    <h2>Reflection</h2>
+    <textarea placeholder="What did I do well today?"></textarea>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+
+</body>
+</html>
